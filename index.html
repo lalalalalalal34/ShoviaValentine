@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Will you be my Valentines?</title>
+  <style>
+    body{
+        background-color: #ffe6f0;
+        overflow: hidden;
+        position: relative;
+        margin: 0;
+      width: 100%;
+    }
+    .button-container{
+  display: flex;
+  justify-content: center;  
+  gap: 15px;                
+  margin-top: 20px;
+  z-index: 1;
+  position: relative;
+}
+#yas{
+  padding: 10px 10px;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  width: 80px;
+  height: 40px;
+    }
+    #naur{
+      padding: 10px 10px;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  font-size: xx-small;
+    }
+    .heart{
+        top: 100%;
+        background-color: red;
+        width: 30px;
+        height: 30px;
+        position:absolute;
+        animation: float 5s linear infinite;
+        z-index: 0;
+    }
+    .heart::before,
+    .heart::after{
+      content: "";
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      background-color: red;
+      border-radius: 50%;
+    }
+    .heart::before{
+        top: -15px;
+        left: 0px;
+    }
+    .heart::after{
+        top: 0px;
+        left: 15px;
+    }
+    @keyframes float{
+        0%{
+            transform: translateY(100vh) rotate(-45deg);
+            opacity: 0;
+        }
+        50%{
+            
+opacity: 1;
+        }
+        100%{
+            transform:  translateY(-100vh) rotate(-45deg);
+opacity: 0; 
+        }
+    }
+
+    
+    #yayy {
+      display: none;
+      margin-top: 20px;
+      width: 300px;
+      position: relative;
+        z-index: 1;
+    }
+    #question {
+        display:block;
+        z-index: 1;
+        position: relative;
+    }
+    #img1 {
+        position: relative;
+        display:block;
+        z-index: 1;
+      }
+    #yas {
+        display:block;
+        z-index: 1;
+        position: relative;
+        transition: all 0.2s ease;
+    }
+    #naur {
+        display:block;
+        z-index: 1;
+        position: relative;
+        transition: all 0.25s ease;
+    }
+    #result {
+      z-index: 1;
+      position: relative;
+      color: red;
+      font-family: fantasy;
+      letter-spacing: 2px;
+    }
+    #question{
+      color: red;
+      font-family: fantasy;
+      letter-spacing: 2px;
+    }
+    #yas, #naur {
+  padding: 12px 20px;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  font-size: 16px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#yas {
+  background-color: #ff4d88;
+  color: white;
+  box-shadow: 0 4px 10px rgba(255, 0, 102, 0.4);
+}
+
+#yas:hover {
+  background-color: #ff1a66;
+  transform: scale(1.1);
+}
+
+#naur {
+  background-color: white;
+  color: #ff4d88;
+  border: 2px solid #ff4d88;
+}
+
+#naur:hover {
+  background-color: #ffe6f0;
+}
+  </style>
+</head>
+
+<body>
+<p align="center">
+<img src="bubu-rub-bubu-love-dudu.gif" width="400" height="400" id="img1">
+</p>
+<p align="center" id="question">Shovia, WILL YOU BE MY VALENTINE?</p>
+<div class="button-container">
+<button onclick="yes()" id="yas" >YES</button>
+<button onclick="no()" id="naur">NO</button></div>
+<br><br>
+<p align="center">
+<img src="jasmine.gif" id="yayy">
+</p>
+<p align="center" id="result" style="display:none;"></p>
+
+<script>
+  function yes() {
+     
+
+    document.getElementById("yas").style.display = "none";
+    document.getElementById("naur").style.display = "none";
+    document.getElementById("img1").style.display = "none";
+    document.getElementById("question").style.display = "none";
+    document.getElementById("yayy").style.display = "block";
+    document.getElementById("result").style.display = "block";
+    document.getElementById("result").innerHTML =
+      "YAYYYYYYYYYY!!!! I LOVE YOU SHOVIA 🥰😘😝";
+  }
+
+  function no() {
+    let nobut=document.getElementById("naur");
+    let currentWidth= nobut.offsetWidth
+    let currentHeight= nobut.offsetHeight
+    if(currentWidth>20 && currentHeight>15){
+    nobut.style.width= (currentWidth - 10) + "px";
+    nobut.style.height= (currentHeight - 5) + "px";
+    nobut.style.transform="(0.9)";
+    let currentFont = window.getComputedStyle(nobut).fontSize;
+currentFont = parseFloat(currentFont);
+nobut.style.fontSize = (currentFont - 2) + "px";
+        let yabut=document.getElementById("yas");
+    let currWidth= yabut.offsetWidth
+    let currHeight= yabut.offsetHeight
+    yabut.style.width= (currWidth + 20) + "px";
+    yabut.style.height= (currHeight + 10) + "px";
+    yabut.style.transform="(1.1)";
+    let currFont = window.getComputedStyle(yabut).fontSize;
+currFont = parseFloat(currFont);
+yabut.style.fontSize = (currFont + 2) + "px";
+}
+
+  }
+</script>
+<div class="heart" style="left:30%; animation-duration:5.5s;"></div>
+  <div class="heart" style="left:10%; animation-duration:6s;"></div>
+  <div class="heart" style="left:25%; animation-duration:6.5s;"></div>
+  <div class="heart" style="left:40%; animation-duration:4s;"></div>
+  <div class="heart" style="left:55%; animation-duration:7s;"></div>
+  <div class="heart" style="left:70%; animation-duration:5.5s;"></div>
+  <div class="heart" style="left:85%; animation-duration:7s;"></div>
+  <div class="heart" style="left:90%; animation-duration:4.5s;"></div>
+</body>
+</html>
